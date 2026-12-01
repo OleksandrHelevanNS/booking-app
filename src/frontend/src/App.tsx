@@ -3,8 +3,10 @@ import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { api } from './api'
 import { useAuth } from './useAuth'
 import AuthPage from './pages/AuthPage.tsx'
+import DashboardPage from './pages/DashboardPage.tsx'
 import PlanesPage from './pages/PlanesPage.tsx'
 import TicketsPage from './pages/TicketsPage.tsx'
+import type { Role } from './types'
 
 function HealthBadge() {
   const [status, setStatus] = useState<string>('…')
@@ -18,6 +20,13 @@ function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
   if (loading) return <p className="muted">Loading…</p>
   return user ? children : <Navigate to="/login" replace />
+}
+
+function RequireRole({ roles, children }: { roles: Role[]; children: ReactNode }) {
+  const { user, loading } = useAuth()
+  if (loading) return <p className="muted">Loading…</p>
+  if (!user) return <Navigate to="/login" replace />
+  return roles.includes(user.role) ? children : <Navigate to="/tickets" replace />
 }
 
 export default function App() {
@@ -54,6 +63,7 @@ export default function App() {
           <Route path="/register" element={user ? <Navigate to="/tickets" replace /> : <AuthPage mode="register" />} />
           <Route path="/tickets" element={<RequireAuth><TicketsPage /></RequireAuth>} />
           <Route path="/planes" element={<RequireAuth><PlanesPage /></RequireAuth>} />
+          <Route path="/dashboard" element={<RequireRole roles={['ADMIN']}><DashboardPage /></RequireRole>} />
           <Route path="*" element={<Navigate to={user ? '/tickets' : '/login'} replace />} />
         </Routes>
       </main>

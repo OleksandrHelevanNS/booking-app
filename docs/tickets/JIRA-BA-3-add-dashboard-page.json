@@ -1,0 +1,27 @@
+{
+  "id": "JIRA-BA-3",
+  "title": "Add dashboard page",
+  "description": "name: Dashboard\nrole: ADMIN",
+  "acceptanceCriteria": [],
+  "priority": "Medium",
+  "storyPoints": null,
+  "labels": [
+    "agent:automation_add-page"
+  ],
+  "dependencies": [],
+  "blockers": [],
+  "source": {
+    "origin": "jira",
+    "externalId": "BA-3",
+    "url": "https://nerdysoft-ai-sdlc-marketplace.atlassian.net/browse/BA-3"
+  },
+  "extra": {
+    "issueType": "Task",
+    "assignee": null,
+    "userStory": "",
+    "kpis": [],
+    "technicalRequirements": [],
+    "nonTechnicalRequirements": []
+  },
+  "createdAt": "2026-12-01T22:04:09.325Z"
+}
