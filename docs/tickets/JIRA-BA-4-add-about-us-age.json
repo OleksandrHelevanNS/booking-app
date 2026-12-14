@@ -1,0 +1,30 @@
+{
+  "id": "JIRA-BA-4",
+  "title": "Add about us age",
+  "description": "name: AboutUs",
+  "acceptanceCriteria": [],
+  "priority": "Medium",
+  "storyPoints": null,
+  "labels": [
+    "agent:automation_add-page"
+  ],
+  "dependencies": [],
+  "blockers": [],
+  "source": {
+    "origin": "jira",
+    "externalId": "BA-4",
+    "url": "https://nerdysoft-ai-sdlc-marketplace.atlassian.net/browse/BA-4"
+  },
+  "extra": {
+    "issueType": "Task",
+    "assignee": {
+      "name": "Oleksandr Helevan",
+      "email": "oleksandr.helevan@nerdysoft.com"
+    },
+    "userStory": "",
+    "kpis": [],
+    "technicalRequirements": [],
+    "nonTechnicalRequirements": []
+  },
+  "createdAt": "2026-12-14T10:15:22.345Z"
+}
