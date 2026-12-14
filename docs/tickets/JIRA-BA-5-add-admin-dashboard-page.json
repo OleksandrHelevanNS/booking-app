@@ -1,0 +1,30 @@
+{
+  "id": "JIRA-BA-5",
+  "title": "Add Admin Dashboard page",
+  "description": "name: AdminDashboard\nrole: ADMIN",
+  "acceptanceCriteria": [],
+  "priority": "Medium",
+  "storyPoints": null,
+  "labels": [
+    "agent:automation_add-page"
+  ],
+  "dependencies": [],
+  "blockers": [],
+  "source": {
+    "origin": "jira",
+    "externalId": "BA-5",
+    "url": "https://nerdysoft-ai-sdlc-marketplace.atlassian.net/browse/BA-5"
+  },
+  "extra": {
+    "issueType": "Task",
+    "assignee": {
+      "name": "Oleksandr Helevan",
+      "email": "oleksandr.helevan@nerdysoft.com"
+    },
+    "userStory": "",
+    "kpis": [],
+    "technicalRequirements": [],
+    "nonTechnicalRequirements": []
+  },
+  "createdAt": "2026-12-14T10:41:38.768Z"
+}
