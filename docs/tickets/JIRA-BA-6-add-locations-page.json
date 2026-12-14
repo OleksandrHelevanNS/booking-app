@@ -1,0 +1,30 @@
+{
+  "id": "JIRA-BA-6",
+  "title": "Add Locations Page",
+  "description": "name: Locations",
+  "acceptanceCriteria": [],
+  "priority": "Medium",
+  "storyPoints": null,
+  "labels": [
+    "agent:automation_add-page"
+  ],
+  "dependencies": [],
+  "blockers": [],
+  "source": {
+    "origin": "jira",
+    "externalId": "BA-6",
+    "url": "https://nerdysoft-ai-sdlc-marketplace.atlassian.net/browse/BA-6"
+  },
+  "extra": {
+    "issueType": "Task",
+    "assignee": {
+      "name": "Oleksandr Helevan",
+      "email": "oleksandr.helevan@nerdysoft.com"
+    },
+    "userStory": "",
+    "kpis": [],
+    "technicalRequirements": [],
+    "nonTechnicalRequirements": []
+  },
+  "createdAt": "2026-12-14T10:30:38.549Z"
+}
