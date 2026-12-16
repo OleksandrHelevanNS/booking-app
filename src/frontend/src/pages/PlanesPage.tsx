@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react'
 import { api, errorMessage } from '../api'
 import { useAuth } from '../useAuth'
 import type { Plane } from '../types'
@@ -11,6 +11,9 @@ interface PlaneForm {
   airline: string
 }
 
+type SortColumn = 'model' | 'capacity'
+type SortDirection = 'asc' | 'desc'
+
 const EMPTY: PlaneForm = { model: '', registrationNumber: '', capacity: '180', airline: '' }
 
 export default function PlanesPage() {
@@ -19,11 +22,37 @@ export default function PlanesPage() {
   const [form, setForm] = useState<PlaneForm>(EMPTY)
   const [editingId, setEditingId] = useState<number | null>(null)
   const [error, setError] = useState('')
+  const [sortColumn, setSortColumn] = useState<SortColumn | null>(null)
+  const [sortDirection, setSortDirection] = useState<SortDirection>('asc')
 
   const load = useCallback(() => {
     api.listPlanes().then(setPlanes).catch((e: unknown) => setError(errorMessage(e)))
   }, [])
   useEffect(() => { load() }, [load])
+
+  const sortedPlanes = useMemo(() => {
+    if (sortColumn === null) return planes
+    return [...planes].sort((a, b) => {
+      const comparison = sortColumn === 'model'
+        ? a.model.localeCompare(b.model)
+        : a.capacity - b.capacity
+      return sortDirection === 'asc' ? comparison : -comparison
+    })
+  }, [planes, sortColumn, sortDirection])
+
+  function sortBy(column: SortColumn) {
+    if (sortColumn === column) {
+      setSortDirection((direction) => direction === 'asc' ? 'desc' : 'asc')
+    } else {
+      setSortColumn(column)
+      setSortDirection('asc')
+    }
+  }
+
+  function sortArrow(column: SortColumn) {
+    if (sortColumn !== column) return ''
+    return sortDirection === 'asc' ? ' ▲' : ' ▼'
+  }
 
   const set = (k: keyof PlaneForm) => (e: ChangeEvent<HTMLInputElement>) =>
     setForm({ ...form, [k]: e.target.value })
@@ -85,10 +114,20 @@ export default function PlanesPage() {
 
       <table>
         <thead>
-          <tr><th>Model</th><th>Registration</th><th>Capacity</th><th>Airline</th>{isAdmin && <th />}</tr>
+          <tr>
+            <th scope="col" onClick={() => sortBy('model')}>
+              <button type="button">Model{sortArrow('model')}</button>
+            </th>
+            <th>Registration</th>
+            <th scope="col" onClick={() => sortBy('capacity')}>
+              <button type="button">Capacity{sortArrow('capacity')}</button>
+            </th>
+            <th>Airline</th>
+            {isAdmin && <th />}
+          </tr>
         </thead>
         <tbody>
-          {planes.map((p) => (
+          {sortedPlanes.map((p) => (
             <tr key={p.id}>
               <td>{p.model}</td><td>{p.registrationNumber}</td><td>{p.capacity}</td><td>{p.airline}</td>
               {isAdmin && (
