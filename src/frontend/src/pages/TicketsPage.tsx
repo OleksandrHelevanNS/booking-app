@@ -22,6 +22,7 @@ export default function TicketsPage() {
   const [form, setForm] = useState<TicketForm>(emptyForm)
   const [editingId, setEditingId] = useState<number | null>(null)
   const [error, setError] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
 
   const load = useCallback(() => {
     Promise.all([api.listTickets(), api.listPlanes()])
@@ -29,6 +30,14 @@ export default function TicketsPage() {
       .catch((e: unknown) => setError(errorMessage(e)))
   }, [])
   useEffect(() => { load() }, [load])
+
+  const normalizedQuery = searchQuery.trim().toLocaleLowerCase()
+  const filteredTickets = normalizedQuery
+    ? tickets.filter((ticket) =>
+        [ticket.flightNumber, ticket.origin, ticket.destination]
+          .some((value) => value.toLocaleLowerCase().includes(normalizedQuery)),
+      )
+    : tickets
 
   const set = (k: keyof TicketForm) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm({ ...form, [k]: e.target.value })
@@ -101,6 +110,14 @@ export default function TicketsPage() {
         </form>
       )}
 
+      <label>
+        Search tickets
+        <input
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+        />
+      </label>
+
       <table>
         <thead>
           <tr>
@@ -109,7 +126,7 @@ export default function TicketsPage() {
           </tr>
         </thead>
         <tbody>
-          {tickets.map((t) => (
+          {filteredTickets.map((t) => (
             <tr key={t.id}>
               <td>{t.flightNumber}</td>
               <td>{t.origin} → {t.destination}</td>
@@ -125,7 +142,15 @@ export default function TicketsPage() {
               </td>
             </tr>
           ))}
-          {tickets.length === 0 && <tr><td colSpan={9} className="muted">No tickets yet.</td></tr>}
+          {filteredTickets.length === 0 && (
+            <tr>
+              <td colSpan={9} className="muted">
+                {normalizedQuery && tickets.length > 0
+                  ? 'No tickets match your search.'
+                  : 'No tickets yet.'}
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
     </div>
