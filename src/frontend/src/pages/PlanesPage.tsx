@@ -16,6 +16,10 @@ const EMPTY: PlaneForm = { model: '', registrationNumber: '', capacity: '180', a
 export default function PlanesPage() {
   const { isAdmin } = useAuth()
   const [planes, setPlanes] = useState<Plane[]>([])
+  const [sort, setSort] = useState<{
+    column: 'model' | 'capacity'
+    direction: 'asc' | 'desc'
+  } | null>(null)
   const [form, setForm] = useState<PlaneForm>(EMPTY)
   const [editingId, setEditingId] = useState<number | null>(null)
   const [error, setError] = useState('')
@@ -24,6 +28,22 @@ export default function PlanesPage() {
     api.listPlanes().then(setPlanes).catch((e: unknown) => setError(errorMessage(e)))
   }, [])
   useEffect(() => { load() }, [load])
+
+  const sortedPlanes = sort
+    ? [...planes].sort((a, b) => {
+      const comparison = sort.column === 'capacity'
+        ? a.capacity - b.capacity
+        : a.model.localeCompare(b.model)
+      return sort.direction === 'asc' ? comparison : -comparison
+    })
+    : planes
+
+  function sortBy(column: 'model' | 'capacity') {
+    setSort((current) => ({
+      column,
+      direction: current?.column === column && current.direction === 'asc' ? 'desc' : 'asc',
+    }))
+  }
 
   const set = (k: keyof PlaneForm) => (e: ChangeEvent<HTMLInputElement>) =>
     setForm({ ...form, [k]: e.target.value })
@@ -85,10 +105,23 @@ export default function PlanesPage() {
 
       <table>
         <thead>
-          <tr><th>Model</th><th>Registration</th><th>Capacity</th><th>Airline</th>{isAdmin && <th />}</tr>
+          <tr>
+            <th aria-sort={sort?.column === 'model' ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
+              <button type="button" className="link" onClick={() => sortBy('model')}>
+                Model{sort?.column === 'model' && <span aria-hidden="true">{sort.direction === 'asc' ? '▲' : '▼'}</span>}
+              </button>
+            </th>
+            <th>Registration</th>
+            <th aria-sort={sort?.column === 'capacity' ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
+              <button type="button" className="link" onClick={() => sortBy('capacity')}>
+                Capacity{sort?.column === 'capacity' && <span aria-hidden="true">{sort.direction === 'asc' ? '▲' : '▼'}</span>}
+              </button>
+            </th>
+            <th>Airline</th>{isAdmin && <th />}
+          </tr>
         </thead>
         <tbody>
-          {planes.map((p) => (
+          {sortedPlanes.map((p) => (
             <tr key={p.id}>
               <td>{p.model}</td><td>{p.registrationNumber}</td><td>{p.capacity}</td><td>{p.airline}</td>
               {isAdmin && (

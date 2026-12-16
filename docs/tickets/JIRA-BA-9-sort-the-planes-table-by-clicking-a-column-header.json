@@ -1,0 +1,32 @@
+{
+  "id": "JIRA-BA-9",
+  "title": "Sort the planes table by clicking a column header",
+  "description": "User Story:\nAs a signed-in user, I want to sort the planes table by model or capacity, so that I can compare planes easily.\n\nAcceptance Criteria:\nAC-1: Given planes \"Boeing 737\" (capacity 180), \"Airbus A320\" (capacity 150) and \"Embraer 190\" (capacity 100), when the user clicks the \"Capacity\" column header on the Planes page, then the rows are ordered by capacity ascending: 100, 150, 180.\nAC-2: Given the table sorted by capacity ascending, when the user clicks the \"Capacity\" header again, then the rows are ordered by capacity descending: 180, 150, 100.\nAC-3: Given the same planes, when the user clicks the \"Model\" column header, then the rows are ordered alphabetically by model: Airbus A320, Boeing 737, Embraer 190.\nAC-4: Given the table is sorted by a column, when the user looks at that column header, then it shows an arrow (▲ for ascending, ▼ for descending) and no other header shows one.\n\nTechnical Requirements:\nTR-1: Sorting happens in the browser in src/frontend/src/pages/PlanesPage.tsx; no backend change.",
+  "acceptanceCriteria": [
+    "AC-1: Given planes \"Boeing 737\" (capacity 180), \"Airbus A320\" (capacity 150) and \"Embraer 190\" (capacity 100), when the user clicks the \"Capacity\" column header on the Planes page, then the rows are ordered by capacity ascending: 100, 150, 180.",
+    "AC-2: Given the table sorted by capacity ascending, when the user clicks the \"Capacity\" header again, then the rows are ordered by capacity descending: 180, 150, 100.",
+    "AC-3: Given the same planes, when the user clicks the \"Model\" column header, then the rows are ordered alphabetically by model: Airbus A320, Boeing 737, Embraer 190.",
+    "AC-4: Given the table is sorted by a column, when the user looks at that column header, then it shows an arrow (▲ for ascending, ▼ for descending) and no other header shows one."
+  ],
+  "priority": "Medium",
+  "storyPoints": null,
+  "labels": [],
+  "dependencies": [],
+  "blockers": [],
+  "source": {
+    "origin": "jira",
+    "externalId": "BA-9",
+    "url": "https://nerdysoft-ai-sdlc-marketplace.atlassian.net/browse/BA-9"
+  },
+  "extra": {
+    "issueType": "Task",
+    "assignee": null,
+    "userStory": "As a signed-in user, I want to sort the planes table by model or capacity, so that I can compare planes easily.",
+    "kpis": [],
+    "technicalRequirements": [
+      "TR-1: Sorting happens in the browser in src/frontend/src/pages/PlanesPage.tsx; no backend change."
+    ],
+    "nonTechnicalRequirements": []
+  },
+  "createdAt": "2026-12-16T09:03:15.147Z"
+}
