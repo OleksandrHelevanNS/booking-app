@@ -14,6 +14,7 @@ export default function AuthPage({ mode }: Props) {
   const [form, setForm] = useState<RegisterRequest>({ email: '', password: '', fullName: '' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
   const set = (k: keyof RegisterRequest) => (e: ChangeEvent<HTMLInputElement>) =>
     setForm({ ...form, [k]: e.target.value })
@@ -45,9 +46,12 @@ export default function AuthPage({ mode }: Props) {
           <input type="email" value={form.email} onChange={set('email')} required autoComplete="email" />
         </label>
         <label>Password
-          <input type="password" value={form.password} onChange={set('password')} required
+          <input type={showPassword ? 'text' : 'password'} value={form.password} onChange={set('password')} required
             minLength={isRegister ? 6 : undefined}
             autoComplete={isRegister ? 'new-password' : 'current-password'} />
+          <button type="button" onClick={() => setShowPassword(!showPassword)}>
+            {showPassword ? 'Hide password' : 'Show password'}
+          </button>
         </label>
         {error && <p className="error">{error}</p>}
         <button disabled={busy}>{busy ? '…' : isRegister ? 'Register' : 'Log in'}</button>
