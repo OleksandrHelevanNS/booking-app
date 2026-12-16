@@ -1,0 +1,35 @@
+{
+  "id": "JIRA-BA-7",
+  "title": "Search my tickets by flight number or city",
+  "description": "User Story:\nAs a signed-in user, I want to filter the tickets table by flight number, origin or destination, so that I can find a booking quickly when I have many.\n\nAcceptance Criteria:\nAC-1: Given a user with tickets PS101 Kyiv → Warsaw and LH202 Lviv → Berlin, when they type \"PS10\" into the \"Search tickets\" field above the tickets table, then only the PS101 row is shown.\nAC-2: Given the same tickets, when they type \"berlin\" (any letter case) into the \"Search tickets\" field, then only the LH202 row is shown.\nAC-3: Given the same tickets, when they type \"Paris\" into the \"Search tickets\" field, then the table shows the row \"No tickets match your search.\" and no ticket rows.\nAC-4: Given a filtered table, when they clear the \"Search tickets\" field, then every ticket is shown again.\n\nTechnical Requirements:\nTR-1: Filtering happens in the browser on the already loaded tickets (src/frontend/src/pages/TicketsPage.tsx); no backend change.",
+  "acceptanceCriteria": [
+    "AC-1: Given a user with tickets PS101 Kyiv → Warsaw and LH202 Lviv → Berlin, when they type \"PS10\" into the \"Search tickets\" field above the tickets table, then only the PS101 row is shown.",
+    "AC-2: Given the same tickets, when they type \"berlin\" (any letter case) into the \"Search tickets\" field, then only the LH202 row is shown.",
+    "AC-3: Given the same tickets, when they type \"Paris\" into the \"Search tickets\" field, then the table shows the row \"No tickets match your search.\" and no ticket rows.",
+    "AC-4: Given a filtered table, when they clear the \"Search tickets\" field, then every ticket is shown again."
+  ],
+  "priority": "Medium",
+  "storyPoints": null,
+  "labels": [],
+  "dependencies": [],
+  "blockers": [],
+  "source": {
+    "origin": "jira",
+    "externalId": "BA-7",
+    "url": "https://nerdysoft-ai-sdlc-marketplace.atlassian.net/browse/BA-7"
+  },
+  "extra": {
+    "issueType": "Task",
+    "assignee": {
+      "name": "Oleksandr Helevan",
+      "email": "oleksandr.helevan@nerdysoft.com"
+    },
+    "userStory": "As a signed-in user, I want to filter the tickets table by flight number, origin or destination, so that I can find a booking quickly when I have many.",
+    "kpis": [],
+    "technicalRequirements": [
+      "TR-1: Filtering happens in the browser on the already loaded tickets (src/frontend/src/pages/TicketsPage.tsx); no backend change."
+    ],
+    "nonTechnicalRequirements": []
+  },
+  "createdAt": "2026-12-16T08:57:23.012Z"
+}
