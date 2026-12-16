@@ -1,17 +1,17 @@
-# PR 8 — Review report
+# PR 9 — Review report
 
-Reviewed at: 2026-12-16T09:06:40Z
+Reviewed at: 2026-12-16T09:14:54Z
 Provider: github
-PR: https://github.com/OleksandrHelevanNS/booking-app/pull/8
+PR: https://github.com/OleksandrHelevanNS/booking-app/pull/9
 Ticket: JIRA-BA-9
 
 ## Verdict: APPROVE
 
 ### Findings
 
-No blocking findings or review suggestions. All four acceptance criteria are covered by passing traceability rows.
+- None.
 
 ### Posted to github
 
-- GitHub rejected the approve action because the authenticated reviewer is the PR author: `gh pr review 8 --approve --body "<review body>"`, at 2026-12-16T09:06:40Z
-- Posted fallback review comment: `gh pr review 8 --comment --body "<review body>"`, at 2026-12-16T09:07:03Z
+- `gh pr review 9 --approve --body "APPROVE — The browser-side sorting satisfies AC-1 through AC-4, and the added integration tests exercise the requested sort orders and indicators. No blocking findings or suggestions."` was attempted; GitHub rejected it because this is the reviewer's own pull request.
+- `gh pr review 9 --comment --body "Review assessment: APPROVE — the browser-side sorting satisfies AC-1 through AC-4, and the added integration tests exercise the requested sort orders and indicators. No findings. GitHub rejected the native approval because this is the reviewer's own pull request, so this comment records the assessment instead; no APPROVE review state could be posted."` was successfully posted. Recorded at 2026-12-16T09:14:54Z.
