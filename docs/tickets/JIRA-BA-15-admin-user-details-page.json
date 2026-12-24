@@ -1,0 +1,30 @@
+{
+  "id": "JIRA-BA-15",
+  "title": "Admin: User details page",
+  "description": "name: UserDetailsPage\nrole: ADMIN",
+  "acceptanceCriteria": [],
+  "priority": "Medium",
+  "storyPoints": null,
+  "labels": [
+    "agent:automation_add-page"
+  ],
+  "dependencies": [],
+  "blockers": [],
+  "source": {
+    "origin": "jira",
+    "externalId": "BA-15",
+    "url": "https://nerdysoft-ai-sdlc-marketplace.atlassian.net/browse/BA-15"
+  },
+  "extra": {
+    "issueType": "Task",
+    "assignee": {
+      "name": "Oleksandr Helevan",
+      "email": "oleksandr.helevan@nerdysoft.com"
+    },
+    "userStory": "",
+    "kpis": [],
+    "technicalRequirements": [],
+    "nonTechnicalRequirements": []
+  },
+  "createdAt": "2026-12-24T08:18:00.091Z"
+}
